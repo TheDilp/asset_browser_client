@@ -45,10 +45,11 @@ export const server = {
 				}
 			);
 
-			if (res.ok && res.status === 201) {
+			if (res.ok) {
 				const restartRes = await fetch(
 					`https://admin.salaraan.com/api/v1/services/${import.meta.env.FOUNDRY_SERVICE_ID}/restart`,
 					{
+						method: 'POST',
 						headers: {
 							Authorization: `Bearer ${import.meta.env.COOLIFY_TOKEN}`
 						}
